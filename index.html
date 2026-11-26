@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Connect | Voice of Students</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top announcement bar -->
+  <div class="announcement">
+    <span class="pulse"></span> A better campus starts with a conversation
+  </div>
+
+  <!-- Navigation bar -->
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">CC</span>
+      <span>Campus<span class="brand-accent">Connect</span></span>
+    </a>
+    <button class="btn btn-primary btn-small" id="openFeedbackTop">+ Share an idea</button>
+  </header>
+
+  <main id="home">
+    <!-- Hero section -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span> THE STUDENT VOICE PLATFORM
+        </div>
+        <h1>Your voice.<br><span>Your campus.</span><br>Your change.</h1>
+        <p class="hero-text">
+          Good ideas deserve to be heard. Share campus concerns, support ideas from other students, and help make student life better.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="openFeedbackHero">Share your feedback <span>↗</span></button>
+        </div>
+        <div class="hero-note">
+          <span class="note-icon">✦</span> Your feedback can be shared anonymously.
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img class="hero-image" src="IMAGE1.png" alt="Campus Connect student feedback illustration">
+      </div>
+    </section>
+
+    <!-- Stats bar -->
+    <section class="stats-strip container">
+      <div class="stat">
+        <span class="stat-icon blue">▤</span>
+        <div>
+          <strong id="statTotal">0</strong>
+          <span>Total suggestions</span>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat-icon amber">◷</span>
+        <div>
+          <strong id="statActive">0</strong>
+          <span>Being reviewed</span>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat-icon green">✓</span>
+        <div>
+          <strong id="statResolved">0</strong>
+          <span>Resolved</span>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat-icon pink">♧</span>
+        <div>
+          <strong id="statVotes">0</strong>
+          <span>Community votes</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community feedback board -->
+    <section class="issues-section container" id="issues">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">COMMUNITY BOARD</div>
+          <h2>Ideas worth <span>talking about.</span></h2>
+          <p>Browse feedback from students and help the important ones stand out.</p>
+        </div>
+        <button class="btn btn-outline" id="openFeedbackBoard">+ Post an idea</button>
+      </div>
+
+      <!-- Search and dropdown filters -->
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search issues or keywords...">
+        </div>
+        <select id="categoryFilter">
+          <option value="all">All categories</option>
+          <option value="Facilities">Facilities</option>
+          <option value="Food & Dining">Food & Dining</option>
+          <option value="Academics">Academics</option>
+          <option value="Transport">Transport</option>
+          <option value="Technology">Technology</option>
+          <option value="Hostel">Hostel</option>
+          <option value="Safety">Safety</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="sortSelect">
+          <option value="popular">Most supported</option>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+        </select>
+      </div>
+
+      <!-- Status filter buttons -->
+      <div class="filter-pills" id="statusFilters">
+        <button class="filter-pill active" onclick="setStatusFilter('all', this)">All <span id="filterAllCount">0</span></button>
+        <button class="filter-pill" onclick="setStatusFilter('Open', this)">Open</button>
+        <button class="filter-pill" onclick="setStatusFilter('Under Review', this)">Under review</button>
+        <button class="filter-pill" onclick="setStatusFilter('In Progress', this)">In progress</button>
+        <button class="filter-pill" onclick="setStatusFilter('Resolved', this)">Resolved</button>
+      </div>
+
+      <!-- Cards container -->
+      <div class="issues-grid" id="issuesGrid"></div>
+
+      <!-- Empty search message -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-emoji">✦</div>
+        <h3>No feedback found</h3>
+        <p>Try changing your search or filters — or be the first to share an idea.</p>
+        <button class="btn btn-primary" id="emptyPostBtn">Share feedback</button>
+      </div>
+
+      <div class="board-footer">
+        <span id="resultsText">Showing feedback</span>
+        <span>Made for students, by students <b>✦</b></span>
+      </div>
+    </section>
+
+    <!-- How it works section -->
+    <section class="how-section" id="how">
+      <div class="container">
+        <div class="section-heading centered">
+          <div class="eyebrow">THREE SIMPLE STEPS</div>
+          <h2>Make your voice <span>count.</span></h2>
+          <p>It takes only a moment to help shape a better campus experience.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-icon step-blue">✎</div>
+            <h3>Speak up</h3>
+            <p>Share a concern, idea, or improvement you would like to see on campus.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-icon step-purple">♡</div>
+            <h3>Support ideas</h3>
+            <p>Vote for suggestions that matter to you. Community support helps highlight priorities.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-icon step-green">↗</div>
+            <h3>Follow progress</h3>
+            <p>Check status updates and see when a suggestion moves toward a resolution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark">CC</span>
+        <span>Campus<span class="brand-accent">Connect</span></span>
+      </a>
+      <span>Built by Kalpana Lathwal, Shikhar Goyal, Deep Mani Singh & Shahishta Bano | B.Tech CSE Sec 96</span>
+    </div>
+  </footer>
+
+  <!-- Submit Feedback Modal -->
+  <div class="modal-backdrop hidden" id="feedbackModal">
+    <div class="modal">
+      <button class="modal-close" id="closeFeedback">×</button>
+      <div class="modal-eyebrow">COMMUNITY FEEDBACK</div>
+      <h2>Share an <span>idea.</span></h2>
+      <p class="modal-intro">What would make campus life better? Your feedback can be anonymous.</p>
+
+      <form id="feedbackForm">
+        <label for="feedbackTitle">Short title</label>
+        <input id="feedbackTitle" maxlength="90" required placeholder="e.g. Improve Wi-Fi in the library">
+
+        <label for="feedbackCategory">Category</label>
+        <select id="feedbackCategory" required>
+          <option value="" disabled selected>Select a category</option>
+          <option value="Facilities">Facilities</option>
+          <option value="Food & Dining">Food & Dining</option>
+          <option value="Academics">Academics</option>
+          <option value="Transport">Transport</option>
+          <option value="Technology">Technology</option>
+          <option value="Hostel">Hostel</option>
+          <option value="Safety">Safety</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="feedbackDescription">Details</label>
+        <textarea id="feedbackDescription" rows="4" maxlength="500" required placeholder="Share a little more context or your suggestion..."></textarea>
+
+        <div class="form-row">
+          <label class="anon-toggle">
+            <input type="checkbox" id="anonymousCheck" checked>
+            <span>
+              <strong>Post anonymously</strong>
+              <small>Your name won't be shown on the post</small>
+            </span>
+          </label>
+        </div>
+
+        <button class="btn btn-primary submit-btn" type="submit">Post feedback <span>↗</span></button>
+        <p class="form-disclaimer">Please keep posts respectful and avoid sharing personal or sensitive information.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Demo Modal -->
+  <div class="modal-backdrop hidden" id="adminModal">
+    <div class="modal admin-modal">
+      <button class="modal-close" id="closeAdmin">×</button>
+      <div class="modal-eyebrow">DEMO MANAGEMENT</div>
+      <h2>Admin <span>mode.</span></h2>
+      <p class="modal-intro">Demo controls for your presentation. Change feedback statuses or delete sample posts.</p>
+      <div class="admin-list" id="adminList"></div>
+      <div class="admin-footer">
+        <button class="btn btn-outline" id="resetDemo">Reset demo data</button>
+        <button class="btn btn-primary" id="closeAdminDone">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification popup -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
